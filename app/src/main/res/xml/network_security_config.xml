@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+
+    <!--
+        MASVS-NETWORK-1: secure all network traffic
+        - cleartextTrafficPermitted="false" → http:// is blocked, HTTPS only
+        - trust only the phone's SYSTEM certificates, never ones the user installed
+    -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+        MASVS-NETWORK-2: certificate pinning (template)
+        Uncomment when the app talks to YOUR OWN API. Always keep a BACKUP pin,
+        and set an expiration so an old app can't lock users out forever.
+        How to get the pin value: see SECURITY.md in the project root.
+
+    <domain-config>
+        <domain includeSubdomains="true">api.your-domain.example</domain>
+        <pin-set expiration="2027-12-31">
+            <pin digest="SHA-256">PRIMARY_PUBLIC_KEY_SHA256_BASE64=</pin>
+            <pin digest="SHA-256">BACKUP_PUBLIC_KEY_SHA256_BASE64=</pin>
+        </pin-set>
+    </domain-config>
+    -->
+
+</network-security-config>
